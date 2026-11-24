@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # CameraHub is private: it must allow access from this account's repositories
+      # (CameraHub > Settings > Actions > General > Access).
+      - uses: ThomasDuvinage/CameraHub/actions/validate-plugin@design/gstreamer-deepstream-pipeline
+        with:
+          strict: "true"
+          smoke-test: "true"    # no camera attached: the node must start and keep running
+          smoke-timeout: "20"

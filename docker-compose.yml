@@ -1,0 +1,30 @@
+services:
+  realsense:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: realsense_ros2
+
+    privileged: true
+    network_mode: host
+    ipc: host
+    shm_size: 3gb
+
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+
+    volumes:
+      - /dev:/dev
+
+    # List form with one element keeps the whole script as a single string passed
+    # to ENTRYPOINT's "-c". A bare string would be word-split by Compose, turning
+    # "source" into the -c command and "/opt/ros/humble/setup.bash" into $0.
+    command:
+      - "source /opt/ros/humble/setup.bash && ros2 launch realsense2_camera rs_launch.py"
+
+    restart: on-failure

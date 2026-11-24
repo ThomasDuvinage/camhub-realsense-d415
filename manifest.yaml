@@ -1,0 +1,19 @@
+name: realsense_d415
+version: 0.1.0
+description: Intel RealSense D415 depth camera, published as ROS 2 topics from a Docker container.
+author: Thomas Duvinage
+repository: https://github.com/ThomasDuvinage/camhub-realsense-d415
+
+connection_type: usb
+supported_ids:
+  - ["8086", "0ad3"]   # Intel RealSense D415
+
+runtime_type: docker
+docker_image: ghcr.io/thomasduvinage/camhub-realsense-d415:0.1.0
+
+# Matches docker-compose.yml: the realsense2_camera node needs raw USB access
+# and shares the host network and IPC for DDS discovery.
+requires_devices:
+  - /dev/bus/usb
+requires_network: true
+requires_privileged: true
