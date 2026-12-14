@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ThomasDuvinage/camhub-rust/actions/validate-plugin@v1
+      - uses: ThomasDuvinage/camhub/actions/validate-plugin@v1
         with:
           strict: "true"
           build: "false"

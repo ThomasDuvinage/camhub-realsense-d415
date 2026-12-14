@@ -3,7 +3,7 @@
 CamHub plugin for the Intel RealSense D415. It runs the ROS 2 `realsense2_camera`
 node in a Docker container.
 
-- `manifest.yaml`: camera manifest for the [CamHub registry](https://github.com/ThomasDuvinage/camhub-rust/tree/master/registry) (validated in CI).
+- `manifest.yaml`: camera manifest for the [CamHub registry](https://github.com/ThomasDuvinage/camhub/tree/master/registry) (validated in CI).
 - `Dockerfile`: ROS 2 Humble with librealsense and `realsense2_camera`.
 - `docker-compose.yml`: run it locally (`docker compose up --build`). Needs a D415 on USB;
   the container is privileged and uses host networking.
