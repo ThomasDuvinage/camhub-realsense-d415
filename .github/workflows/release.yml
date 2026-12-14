@@ -28,12 +28,8 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-      - name: Registry entry values
-        run: |
-          {
-            echo "### Registry entry"
-            echo '```yaml'
-            echo "ref: ${GITHUB_REF_NAME}"
-            echo "image: ghcr.io/${GITHUB_REPOSITORY}@${{ steps.build.outputs.digest }}"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+      - id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"   # image names are lowercase
+      - uses: ThomasDuvinage/camhub-rust/actions/submit-plugin@v1
+        with:
+          image: ${{ steps.image.outputs.name }}@${{ steps.build.outputs.digest }}

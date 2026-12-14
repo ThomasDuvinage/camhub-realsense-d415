@@ -6,10 +6,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # CameraHub is private: it must allow access from this account's repositories
-      # (CameraHub > Settings > Actions > General > Access).
-      - uses: ThomasDuvinage/CameraHub/actions/validate-plugin@main
+      - uses: ThomasDuvinage/camhub-rust/actions/validate-plugin@v1
         with:
           strict: "true"
-          smoke-test: "true"    # no camera attached: the node must start and keep running
-          smoke-timeout: "20"
+          build: "false"
+      - run: docker build -t camera .
+      - name: Smoke test
+        # No camera is attached: the node must start and keep running.
+        run: |
+          docker run -d --name camera camera
+          sleep 20
+          docker logs camera
+          test "$(docker inspect -f '{{.State.Running}}' camera)" = true
